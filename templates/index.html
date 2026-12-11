@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👁️ Agente Multimodal de IA — Pedro Paulo Ribeiro</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --azul:#0b3d91; --azul2:#1565c0; --roxo:#5e35b1; --fundo:#f4f6fb; --card:#fff; --texto:#1d2433; --suave:#5b6475; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--fundo); color:var(--texto); }
+  header { background:linear-gradient(120deg,var(--azul),var(--roxo)); color:#fff; padding:18px 28px; }
+  header h1 { margin:0 0 6px; font-size:1.6rem; }
+  header p { margin:0 0 10px; opacity:.9; }
+  .contatos { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:.95rem; background:rgba(255,255,255,.12); padding:10px 14px; border-radius:10px; }
+  .contatos a { color:#fff; font-weight:600; }
+  .banner { max-width:1100px; margin:20px auto 0; padding:0 20px; }
+  .banner img { width:100%; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.15); display:block; }
+  main { max-width:1100px; margin:0 auto; padding:20px; }
+  .abas { display:flex; gap:8px; border-bottom:2px solid #dfe3ec; }
+  .aba { padding:12px 22px; border:none; background:none; font-size:1rem; cursor:pointer; color:var(--suave); border-bottom:3px solid transparent; margin-bottom:-2px; font-weight:600; }
+  .aba.ativa { color:var(--azul); border-color:var(--azul); }
+  .aba[data-aba="quantico"].ativa { color:var(--roxo); border-color:var(--roxo); }
+  .painel { display:none; padding-top:20px; }
+  .painel.ativo { display:block; }
+  .grade { display:grid; grid-template-columns:340px 1fr; gap:20px; }
+  @media (max-width:820px){ .grade{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border-radius:12px; padding:18px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .card h3 { margin-top:0; }
+  label { display:block; font-weight:600; margin:10px 0 4px; }
+  input[type=file], textarea { width:100%; }
+  textarea { min-height:70px; padding:8px; border-radius:8px; border:1px solid #cfd5e2; font:inherit; }
+  button.acao { margin-top:12px; width:100%; padding:12px; border:none; border-radius:8px; color:#fff; font-size:1rem; font-weight:600; cursor:pointer; background:var(--azul2); }
+  #painel-quantico button.acao { background:var(--roxo); }
+  button.acao:disabled { opacity:.6; cursor:wait; }
+  .previa { margin-top:12px; width:100%; border-radius:8px; border:1px solid #e3e7ef; }
+  .resposta { background:#eef3ff; border-left:4px solid var(--azul2); padding:12px 14px; border-radius:8px; white-space:pre-wrap; line-height:1.45; }
+  #painel-quantico .resposta { background:#f3eefc; border-color:var(--roxo); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:14px 0; }
+  .kpi { background:#f8f9fc; border-radius:8px; padding:10px; }
+  .kpi b { display:block; font-size:1.25rem; }
+  .kpi span { font-size:.8rem; color:var(--suave); }
+  .cores { display:flex; gap:6px; margin:8px 0 14px; }
+  .cor { flex:1; height:34px; border-radius:6px; font-size:.7rem; color:#fff; display:flex; align-items:end; justify-content:center; text-shadow:0 0 3px #000; }
+  ul { padding-left:20px; }
+  code.circ { display:block; background:#1d1b2e; color:#d8ccff; padding:12px; border-radius:8px; font-size:.85rem; line-height:1.6; }
+  .selo { display:inline-block; padding:3px 10px; border-radius:20px; font-size:.8rem; background:#e8f5e9; color:#2e7d32; }
+  .selo.off { background:#fff3e0; color:#e65100; }
+  footer { text-align:center; color:var(--suave); padding:24px; font-size:.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>👁️ Agente Multimodal de IA</h1>
+  <p>Imagem + texto · Computação Clássica e Computação Quântica · Python · Flask · Heroku</p>
+  <div class="contatos">
+    <span>📞 <b>Meus Contatos:</b> <a href="https://www.inforpop.com" target="_blank">www.inforpop.com</a></span>
+    <span>📱 WhatsApp: <a href="https://wa.me/5521999618643" target="_blank">55 21 99961-8643</a></span>
+    <span>✉️ Email: <a href="mailto:inforpop@hotmail.com">inforpop@hotmail.com</a></span>
+    <span>🔗 LinkedIn: <a href="https://www.linkedin.com/in/pedro-paulo-ribeiro-pcd-1451498/" target="_blank">Pedro Paulo Ribeiro</a></span>
+  </div>
+</header>
+
+<div class="banner">
+  <img src="{{ url_for('static', filename='img/banner.png') }}" alt="Qualidade, Agilidade e Simplicidade — Diploma de Graduação em Ciência de Dados">
+</div>
+
+<main>
+  <nav class="abas">
+    <button class="aba ativa" data-aba="classico">🖥️ Computação Clássica</button>
+    <button class="aba" data-aba="quantico">⚛️ Computação Quântica</button>
+  </nav>
+
+  {% for modo, titulo in [("classico","Percepção clássica"),("quantico","Kernel quântico")] %}
+  <section class="painel {{ 'ativo' if modo=='classico' }}" id="painel-{{ modo }}">
+    <div class="grade">
+      <div class="card">
+        <h3>{{ titulo }}</h3>
+        {% if modo == "classico" %}
+          <p>Visão computacional com NumPy/Pillow e, se configurado, um modelo de visão (Claude).
+          <span class="selo {{ '' if llm else 'off' }}">{{ "LLM de visão ativo" if llm else "Modo local (sem chave de API)" }}</span></p>
+        {% else %}
+          <p>As características da imagem são codificadas em 4 qubits, emaranhadas com CNOT e comparadas a protótipos por fidelidade quântica.</p>
+        {% endif %}
+        <form data-modo="{{ modo }}">
+          <label>Imagem (opcional — sem arquivo usa o banner acima)</label>
+          <input type="file" name="imagem" accept="image/*">
+          <label>Pergunta ao agente</label>
+          <textarea name="pergunta">{{ "Descreva esta imagem e o que ela comunica." if modo=="classico" else "Que tipo de imagem é esta?" }}</textarea>
+          <button class="acao" type="submit">Analisar</button>
+          <img class="previa" alt="" hidden>
+        </form>
+      </div>
+      <div class="card resultado"><p style="color:var(--suave)">O resultado aparece aqui.</p></div>
+    </div>
+  </section>
+  {% endfor %}
+</main>
+
+<footer>© Pedro Paulo Ribeiro · Qualidade · Agilidade · Simplicidade</footer>
+
+<script>
+const graficos = {};
+document.querySelectorAll(".aba").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".aba").forEach(x => x.classList.toggle("ativa", x === b));
+  document.querySelectorAll(".painel").forEach(p => p.classList.toggle("ativo", p.id === "painel-" + b.dataset.aba));
+});
+
+document.querySelectorAll("form").forEach(form => {
+  const arquivo = form.querySelector("input[type=file]");
+  const previa = form.querySelector(".previa");
+  arquivo.onchange = () => {
+    if (arquivo.files[0]) { previa.src = URL.createObjectURL(arquivo.files[0]); previa.hidden = false; }
+    else previa.hidden = true;
+  };
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    const modo = form.dataset.modo;
+    const alvo = form.closest(".grade").querySelector(".resultado");
+    const botao = form.querySelector("button");
+    botao.disabled = true; botao.textContent = "Analisando…";
+    try {
+      const r = await fetch("/api/" + modo, { method: "POST", body: new FormData(form) });
+      const d = await r.json();
+      if (d.erro) throw new Error(d.erro);
+      modo === "classico" ? mostrarClassico(alvo, d) : mostrarQuantico(alvo, d);
+    } catch (e) {
+      alvo.innerHTML = `<p style="color:#c62828">Erro: ${e.message}</p>`;
+    }
+    botao.disabled = false; botao.textContent = "Analisar";
+  };
+});
+
+function grafico(id, cfg) {
+  if (typeof Chart === "undefined") return;  // sem internet: mostra o restante normalmente
+  if (graficos[id]) graficos[id].destroy();
+  graficos[id] = new Chart(document.getElementById(id), cfg);
+}
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function mostrarClassico(el, d) {
+  const c = d.caracteristicas;
+  el.innerHTML = `
+    <h3>🤖 Resposta do agente</h3>
+    <div class="resposta">${esc(d.resposta)}</div>
+    <div class="kpis">
+      <div class="kpi"><b>${c.largura}×${c.altura}</b><span>pixels (análise)</span></div>
+      <div class="kpi"><b>${(c.brilho*100).toFixed(0)}%</b><span>brilho</span></div>
+      <div class="kpi"><b>${(c.contraste*100).toFixed(0)}%</b><span>contraste</span></div>
+      <div class="kpi"><b>${(c.saturacao*100).toFixed(0)}%</b><span>saturação</span></div>
+      <div class="kpi"><b>${(c.densidade_bordas*100).toFixed(1)}%</b><span>bordas</span></div>
+    </div>
+    <b>Cores dominantes</b>
+    <div class="cores">${c.cores_dominantes.map(k => `<div class="cor" style="background:${k.hex}">${k.percentual}%</div>`).join("")}</div>
+    <b>Observações</b><ul>${d.observacoes.map(o => `<li>${esc(o)}</li>`).join("")}</ul>
+    <canvas id="g-hist" height="140"></canvas>`;
+  grafico("g-hist", { type: "bar",
+    data: { labels: c.histograma_brilho.map((_, i) => (i/16).toFixed(2)),
+            datasets: [{ label: "Histograma de brilho", data: c.histograma_brilho, backgroundColor: "#1565c0" }] },
+    options: { plugins: { legend: { display: true } }, scales: { x: { title: { display: true, text: "brilho" } } } } });
+}
+
+function mostrarQuantico(el, d) {
+  el.innerHTML = `
+    <h3>⚛️ Resposta do agente quântico</h3>
+    <div class="resposta">${esc(d.resposta)}</div>
+    <div class="kpis">
+      <div class="kpi"><b>${esc(d.classe)}</b><span>classe prevista</span></div>
+      <div class="kpi"><b>${(d.confianca*100).toFixed(1)}%</b><span>confiança relativa</span></div>
+      <div class="kpi"><b>[${d.features_qubits.join(", ")}]</b><span>ângulos x dos qubits</span></div>
+    </div>
+    <b>Circuito</b><code class="circ">${d.circuito.map(esc).join("<br>")}</code>
+    <canvas id="g-kernel" height="120" style="margin-top:14px"></canvas>
+    <canvas id="g-shots" height="140" style="margin-top:14px"></canvas>`;
+  grafico("g-kernel", { type: "bar",
+    data: { labels: d.kernel.map(k => k.classe),
+            datasets: [{ label: "Fidelidade |⟨ψ|φ⟩|²", data: d.kernel.map(k => k.similaridade), backgroundColor: "#5e35b1" }] },
+    options: { indexAxis: "y", scales: { x: { min: 0, max: 1 } } } });
+  grafico("g-shots", { type: "bar",
+    data: { labels: Object.keys(d.contagens).map(b => "|" + b + "⟩"),
+            datasets: [{ label: "Medições (1024 shots)", data: Object.values(d.contagens), backgroundColor: "#9575cd" }] } });
+}
+</script>
+</body>
+</html>
